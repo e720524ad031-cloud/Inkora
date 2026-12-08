@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Add Article | INKORA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+
+<body>
+    <header class="admin-header">
+        <h1>INKORA | Add Article</h1>
+        <a href="{{ url_for('admin') }}">Dashboard</a>
+    </header>
+
+    <main class="admin-container">
+        <section class="article-card">
+            <h2>Write a New Article</h2>
+
+            <form id="articleForm">
+
+                <label for="title">Title</label>
+                <input id="title" required>
+
+                <label for="category">Category</label>
+                <select id="category">
+                    <option>Online Business</option>
+                    <option>Offline Business</option>
+                    <option>Student Startups</option>
+                    <option>Women Entrepreneurs</option>
+                </select>
+
+                <label for="content">Content</label>
+                <textarea id="content" required></textarea>
+
+                <label for="image">Image filename</label>
+                <input id="image">
+
+                <div class="form-actions">
+                    <button type="submit"
+                            name="status"
+                            value="draft"
+                            id="draftBtn">
+                        Save as Draft
+                    </button>
+
+                    <button type="submit"
+                            name="status"
+                            value="published"
+                            id="publishBtn">
+                        Publish Article
+                    </button>
+                </div>
+
+            </form>
+
+            <p id="message" role="status"></p>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("articleForm");
+        const message = document.getElementById("message");
+
+        const draftBtn = document.getElementById("draftBtn");
+        const publishBtn = document.getElementById("publishBtn");
+
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const selectedStatus = event.submitter.value;
+
+            draftBtn.disabled = true;
+            publishBtn.disabled = true;
+
+            message.textContent = selectedStatus === "draft"
+                ? "Saving draft..."
+                : "Publishing article...";
+
+            try {
+                const response = await fetch("/api/articles", {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": "{{ csrf_token() }}"
+                    },
+
+                    body: JSON.stringify({
+                        title: document.getElementById("title").value,
+                        category: document.getElementById("category").value,
+                        content: document.getElementById("content").value,
+                        image: document.getElementById("image").value,
+                        status: selectedStatus
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || "Something went wrong");
+                }
+
+                message.textContent = selectedStatus === "draft"
+                    ? "Article saved as draft successfully!"
+                    : "Article published successfully!";
+
+                form.reset();
+
+            } catch (error) {
+                message.textContent = "Error: " + error.message;
+
+            } finally {
+                draftBtn.disabled = false;
+                publishBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

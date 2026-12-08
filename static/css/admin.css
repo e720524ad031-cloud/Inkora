@@ -1,0 +1,631 @@
+
+/* =====================================
+   INKORA ADMIN DASHBOARD
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+:root {
+    --background: #f8f7f3;
+    --surface: #ffffff;
+    --green: #244b38;
+    --green-dark: #193729;
+    --gold: #c99b55;
+    --text: #20251f;
+    --muted: #777c73;
+    --border: #e8e6df;
+    --danger: #b83b3b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.admin-header {
+    background: var(--green-dark);
+    color: white;
+    padding: 25px max(25px, calc((100% - 1150px) / 2));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+    .admin-header h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 32px;
+    }
+
+        .admin-header h1 span {
+            color: var(--gold);
+        }
+
+    .admin-header p {
+        color: #d4ded7;
+        font-size: 13px;
+    }
+
+    .admin-header a {
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .admin-header a:hover {
+            color: var(--gold);
+        }
+
+.view-site {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--green-dark);
+    padding: 11px 18px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+    .view-site:hover {
+        background: white;
+    }
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.admin-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+/* =====================================
+   WELCOME
+===================================== */
+
+.welcome-section {
+    margin-bottom: 35px;
+}
+
+.dashboard-label {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.welcome-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    color: var(--green-dark);
+    margin: 8px 0;
+}
+
+.welcome-section p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =====================================
+   STATISTICS
+===================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-bottom: 55px;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 27px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: 0.3s;
+}
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+.stat-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    background: #eeede6;
+    border-radius: 6px;
+    font-size: 26px;
+}
+
+.stat-card h3 {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-card strong {
+    display: block;
+    color: var(--green-dark);
+    font-size: 30px;
+    line-height: 1.4;
+}
+
+/* =====================================
+   MANAGEMENT SECTION
+===================================== */
+
+.management-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 30px;
+}
+
+.management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+    .management-header h2 {
+        font-family: 'Playfair Display', serif;
+        color: var(--green-dark);
+        font-size: 29px;
+        margin: 6px 0;
+    }
+
+    .management-header p {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+.add-button {
+    background: var(--green);
+    color: white;
+    padding: 12px 19px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+    .add-button:hover {
+        background: var(--green-dark);
+        transform: translateY(-2px);
+    }
+
+/* =====================================
+   TOOLBAR
+===================================== */
+
+.admin-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#adminSearch {
+    width: 350px;
+    max-width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    outline: none;
+    background: var(--background);
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+    #adminSearch:focus {
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px rgba(36,75,56,0.08);
+    }
+
+#articleCount {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* =====================================
+   DASHBOARD ARTICLE CARDS
+===================================== */
+
+.article-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.article-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+    .article-card:hover {
+        border-color: #b9c7bc;
+        background: #fcfcfa;
+    }
+
+.article-info {
+    min-width: 0;
+}
+
+    .article-info h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 19px;
+        color: var(--green-dark);
+        overflow-wrap: anywhere;
+    }
+
+.article-category {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    background: #eeede6;
+    color: var(--green);
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+
+.article-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+    .article-actions a,
+    .article-actions button {
+        display: inline-block;
+        padding: 8px 13px;
+        border-radius: 3px;
+        border: none;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .article-actions form {
+        margin: 0;
+    }
+
+.view-button {
+    background: #e8eee9;
+    color: var(--green);
+}
+
+    .view-button:hover {
+        background: #d5e2d8;
+    }
+
+.edit-button {
+    background: #f5eddf;
+    color: #95672d;
+}
+
+    .edit-button:hover {
+        background: #ead9bb;
+    }
+
+.delete-button {
+    background: #f9e8e8;
+    color: var(--danger);
+}
+
+    .delete-button:hover {
+        background: var(--danger);
+        color: white;
+    }
+
+/* =====================================
+   EMPTY STATE
+===================================== */
+
+.empty-state {
+    text-align: center;
+    padding: 45px 20px;
+    background: var(--background);
+    border-radius: 5px;
+}
+
+    .empty-state h3 {
+        font-family: 'Playfair Display', serif;
+        color: var(--green-dark);
+        font-size: 23px;
+    }
+
+    .empty-state p {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 8px 0 18px;
+    }
+
+    .empty-state a {
+        display: inline-block;
+        background: var(--green);
+        color: white;
+        padding: 10px 16px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.admin-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 35px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+    .admin-footer p {
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+.logout-button {
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    padding: 9px 17px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    .logout-button:hover {
+        background: var(--danger);
+        color: white;
+    }
+
+/* =====================================
+   ADD ARTICLE FORM
+===================================== */
+
+.admin-container > .article-card {
+    display: block;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+    .admin-container > .article-card h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 30px;
+        color: var(--green-dark);
+        margin-bottom: 25px;
+    }
+
+/* Form layout */
+
+#articleForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+    #articleForm label {
+        display: block;
+        margin-top: 12px;
+        color: var(--green-dark);
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    /* Input fields */
+
+    #articleForm input,
+    #articleForm select,
+    #articleForm textarea {
+        display: block;
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        background: #fcfcfa;
+        color: var(--text);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    #articleForm textarea {
+        min-height: 220px;
+        resize: vertical;
+    }
+
+        #articleForm input:focus,
+        #articleForm select:focus,
+        #articleForm textarea:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(36,75,56,0.08);
+        }
+
+/* Form buttons */
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+    .form-actions button {
+        padding: 13px 22px;
+        border: none;
+        border-radius: 5px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+#draftBtn {
+    background: #eee9dc;
+    color: #72572e;
+}
+
+    #draftBtn:hover {
+        background: #e2d6bd;
+    }
+
+#publishBtn {
+    background: var(--green);
+    color: white;
+}
+
+    #publishBtn:hover {
+        background: var(--green-dark);
+    }
+
+.form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Form message */
+
+#message {
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 700px) {
+
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 20px;
+    }
+
+        .admin-header h1 {
+            font-size: 27px;
+        }
+
+    .admin-container {
+        padding: 30px 15px;
+    }
+
+    .welcome-section h2 {
+        font-size: 28px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        margin-bottom: 35px;
+    }
+
+    .management-section {
+        padding: 20px 15px;
+    }
+
+    .management-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #adminSearch {
+        width: 100%;
+    }
+
+    .article-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .article-actions {
+        width: 100%;
+    }
+
+    .admin-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    /* Add article form */
+
+    .admin-container > .article-card {
+        padding: 22px 16px;
+    }
+
+        .admin-container > .article-card h2 {
+            font-size: 25px;
+        }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+        .form-actions button {
+            width: 100%;
+        }
+}

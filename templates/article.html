@@ -1,0 +1,1031 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ article.title }} | INKORA</title>
+
+    <meta name="description"
+          content="{{ article.content[:150] if article.content else 'Explore business ideas with INKORA.' }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f8f6ef;
+            color: #263a32;
+            font-family: 'DM Sans', Arial, sans-serif;
+        }
+
+        /* HEADER */
+
+        .article-header {
+            background: #173f35;
+            padding: 20px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+            .brand span {
+                color: #d9b66f;
+            }
+
+        .header-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+            .header-link:hover {
+                color: #d9b66f;
+            }
+
+        /* ARTICLE */
+
+        .article-container {
+            max-width: 900px;
+            margin: 55px auto;
+            padding: 0 22px;
+        }
+
+        .article-panel {
+            background: white;
+            border: 1px solid #e5e9e3;
+            border-radius: 18px;
+            padding: 50px;
+            box-shadow: 0 12px 40px rgba(24, 54, 43, 0.06);
+        }
+
+        .category {
+            display: inline-block;
+            background: #e8f0e9;
+            color: #245c4c;
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: #173f35;
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.25;
+            margin: 25px 0 18px;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            color: #7a8980;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .article-image {
+            display: block;
+            width: 100%;
+            max-height: 470px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin: 20px 0 35px;
+        }
+
+        /* CONTENT */
+
+        .content {
+            font-size: 17px;
+            line-height: 1.95;
+            color: #45564c;
+            overflow-wrap: anywhere;
+        }
+
+            .content h2 {
+                font-family: 'Playfair Display', Georgia, serif;
+                color: #173f35;
+                font-size: 29px;
+                margin: 40px 0 15px;
+            }
+
+            .content h3 {
+                color: #245c4c;
+                font-size: 21px;
+                margin-top: 30px;
+            }
+
+            .content p {
+                margin: 15px 0 22px;
+            }
+
+            .content strong {
+                color: #173f35;
+            }
+
+            .content em {
+                color: #64786b;
+            }
+
+            .content ul,
+            .content ol {
+                padding-left: 28px;
+                margin: 15px 0 28px;
+            }
+
+            .content li {
+                margin-bottom: 12px;
+            }
+
+                .content li::marker {
+                    color: #bd9854;
+                }
+
+            .content hr {
+                border: 0;
+                border-top: 1px solid #e4e9e4;
+                margin: 35px 0;
+            }
+
+        /* SHARE */
+
+        .article-bottom {
+            border-top: 1px solid #e6ebe6;
+            margin-top: 45px;
+            padding-top: 28px;
+        }
+
+        .share-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #173f35;
+            margin-bottom: 15px;
+        }
+
+        .share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .share-btn {
+            border: none;
+            padding: 13px 19px;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+
+        .whatsapp {
+            background: #218c53;
+        }
+
+            .whatsapp:hover {
+                background: #176d3e;
+            }
+
+        .copy {
+            background: #bd9854;
+        }
+
+            .copy:hover {
+                background: #a27c39;
+            }
+
+        #shareMessage {
+            color: #218c53;
+            font-size: 13px;
+            min-height: 20px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 13px 23px;
+            background: #173f35;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+            .back:hover {
+                background: #245c4c;
+            }
+
+        /* RELATED ARTICLES */
+
+        .related-section {
+            max-width: 1100px;
+            margin: 65px auto;
+            padding: 0 22px;
+        }
+
+        .related-heading {
+            margin-bottom: 25px;
+        }
+
+            .related-heading span {
+                color: #bd9854;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 2px;
+            }
+
+            .related-heading h2 {
+                font-family: 'Playfair Display', Georgia, serif;
+                color: #173f35;
+                font-size: 32px;
+                margin: 8px 0;
+            }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .related-card {
+            background: white;
+            border: 1px solid #e5e9e3;
+            border-radius: 13px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+            .related-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(24, 54, 43, 0.08);
+            }
+
+            .related-card img {
+                width: 100%;
+                height: 180px;
+                object-fit: cover;
+                display: block;
+            }
+
+        .related-content {
+            padding: 20px;
+        }
+
+        .related-category {
+            color: #bd9854;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .related-content h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: #173f35;
+            font-size: 20px;
+            line-height: 1.4;
+            margin: 12px 0;
+        }
+
+        .related-content a {
+            display: inline-block;
+            color: #245c4c;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+            .related-content a:hover {
+                color: #bd9854;
+            }
+
+        #noRelated {
+            color: #7a8980;
+            display: none;
+        }
+
+        /* FOOTER */
+
+        .article-footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: #829087;
+            font-size: 13px;
+        }
+
+            .article-footer strong {
+                color: #173f35;
+            }
+
+        #rawContent {
+            display: none;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 750px) {
+
+            .related-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .article-header {
+                padding: 18px 5%;
+            }
+
+            .brand {
+                font-size: 21px;
+            }
+
+            .header-link {
+                font-size: 12px;
+            }
+
+            .article-container {
+                margin: 25px auto;
+                padding: 0 12px;
+            }
+
+            .article-panel {
+                padding: 23px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .content {
+                font-size: 16px;
+                line-height: 1.85;
+            }
+
+                .content h2 {
+                    font-size: 24px;
+                }
+
+            .article-image {
+                max-height: 280px;
+            }
+
+            .share-buttons {
+                flex-direction: column;
+            }
+
+            .share-btn {
+                width: 100%;
+            }
+
+            .related-section {
+                margin: 40px auto;
+                padding: 0 15px;
+            }
+
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .related-heading h2 {
+                font-size: 27px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="article-header">
+
+        <a class="brand" href="{{ url_for('home') }}">
+            INKORA<span>.</span>
+        </a>
+
+        <a class="header-link" href="{{ url_for('home') }}">
+            ← Back to Journal
+        </a>
+
+    </header>
+
+
+    <!-- MAIN ARTICLE -->
+
+    <main class="article-container">
+
+        <article class="article-panel">
+
+            <span class="category">
+                {{ article.category or 'Uncategorized' }}
+            </span>
+
+            <h1>{{ article.title }}</h1>
+
+            <div class="article-meta">
+
+                <span>✦ The Inkora Journal</span>
+
+                {% if article.created_at %}
+                <span>
+                    📅 {{ article.created_at.strftime('%d %B %Y') if article.created_at.strftime is defined else article.created_at }}
+                </span>
+                {% endif %}
+
+                <span id="readingTime">
+                    📖 Calculating reading time...
+                </span>
+
+            </div>
+
+
+            {% if article.image %}
+
+            <img class="article-image"
+                 src="{{ url_for('static', filename='images/' ~ article.image) }}"
+                 alt="{{ article.title }}"
+                 onerror="this.style.display='none'">
+
+            {% endif %}
+
+
+            <div id="rawContent">{{ article.content or '' }}</div>
+
+            <div class="content" id="formattedContent"></div>
+
+
+            <!-- SHARE BUTTONS -->
+
+            <div class="article-bottom">
+
+                <p class="share-title">
+                    Enjoyed this article? Share it!
+                </p>
+
+                <div class="share-buttons">
+
+                    <button type="button"
+                            class="share-btn whatsapp"
+                            onclick="shareWhatsApp()">
+                        Share on WhatsApp
+                    </button>
+
+                    <button type="button"
+                            class="share-btn copy"
+                            onclick="copyArticleLink()">
+                        Copy Article Link
+                    </button>
+
+                </div>
+
+                <p id="shareMessage" aria-live="polite"></p>
+
+                <a class="back" href="{{ url_for('home') }}">
+                    ← Back to All Articles
+                </a>
+
+            </div>
+
+        </article>
+
+    </main>
+
+
+    <!-- RELATED ARTICLES -->
+
+    <section class="related-section">
+
+        <div class="related-heading">
+
+            <span>KEEP EXPLORING</span>
+
+            <h2>Related Articles</h2>
+
+            <p>Discover more ideas you may find interesting.</p>
+
+        </div>
+
+        <div class="related-grid" id="relatedGrid">
+
+            <p>Loading related articles...</p>
+
+        </div>
+
+        <p id="noRelated">
+            No related articles available yet.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="article-footer">
+
+        <p>
+            <strong>INKORA.</strong> | The Inkora Journal
+        </p>
+
+        <p>
+            Ideas to Income. Start Small, Dream Big.
+        </p>
+
+        <p>
+            © 2026 Inkora. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // ARTICLE CONTENT
+
+        const rawContent =
+            document.getElementById("rawContent");
+
+        const formattedContent =
+            document.getElementById("formattedContent");
+
+        const text =
+            rawContent.textContent.replace(/\r\n/g, "\n");
+
+
+        // READING TIME
+
+        const wordCount =
+            text.trim().split(/\s+/).filter(Boolean).length;
+
+        const minutes =
+            Math.max(1, Math.ceil(wordCount / 200));
+
+        document.getElementById("readingTime").textContent =
+            `📖 ${minutes} min read`;
+
+
+        // INLINE FORMATTING
+
+        function addInlineFormatting(element, text) {
+
+            const parts = text.split(
+                /(\*\*.*?\*\*|\*.*?\*)/g
+            );
+
+            parts.forEach(part => {
+
+                if (
+                    part.startsWith("**") &&
+                    part.endsWith("**")
+                ) {
+
+                    const strong =
+                        document.createElement("strong");
+
+                    strong.textContent = part.slice(2, -2);
+
+                    element.appendChild(strong);
+
+                }
+
+                else if (
+                    part.startsWith("*") &&
+                    part.endsWith("*")
+                ) {
+
+                    const italic =
+                        document.createElement("em");
+
+                    italic.textContent = part.slice(1, -1);
+
+                    element.appendChild(italic);
+
+                }
+
+                else {
+
+                    element.appendChild(
+                        document.createTextNode(part)
+                    );
+
+                }
+
+            });
+
+        }
+
+
+        // FORMAT ARTICLE
+
+        const lines = text.split("\n");
+
+        let paragraph = [];
+
+        let currentList = null;
+
+
+        function flushParagraph() {
+
+            if (paragraph.length > 0) {
+
+                const p = document.createElement("p");
+
+                addInlineFormatting(p, paragraph.join(" "));
+
+                formattedContent.appendChild(p);
+
+                paragraph = [];
+
+            }
+
+        }
+
+
+        function closeList() {
+            currentList = null;
+        }
+
+
+        lines.forEach(line => {
+
+            const trimmed = line.trim();
+
+            if (!trimmed) {
+
+                flushParagraph();
+
+                closeList();
+
+                return;
+
+            }
+
+
+            if (/^---+$/.test(trimmed)) {
+
+                flushParagraph();
+
+                closeList();
+
+                formattedContent.appendChild(
+                    document.createElement("hr")
+                );
+
+                return;
+
+            }
+
+
+            const heading =
+                trimmed.match(/^(#{1,3})\s+(.+)$/);
+
+            if (heading) {
+
+                flushParagraph();
+
+                closeList();
+
+                const h = document.createElement(
+                    "h" + heading[1].length
+                );
+
+                addInlineFormatting(h, heading[2]);
+
+                formattedContent.appendChild(h);
+
+                return;
+
+            }
+
+
+            const unordered =
+                trimmed.match(/^[-*]\s+(.+)$/);
+
+            const ordered =
+                trimmed.match(/^\d+[.)]\s+(.+)$/);
+
+
+            if (unordered || ordered) {
+
+                flushParagraph();
+
+                const type = unordered ? "ul" : "ol";
+
+                if (
+                    !currentList ||
+                    currentList.tagName.toLowerCase() !== type
+                ) {
+
+                    closeList();
+
+                    currentList =
+                        document.createElement(type);
+
+                    formattedContent.appendChild(currentList);
+
+                }
+
+                const li = document.createElement("li");
+
+                addInlineFormatting(
+                    li,
+                    (unordered || ordered)[1]
+                );
+
+                currentList.appendChild(li);
+
+                return;
+
+            }
+
+
+            closeList();
+
+            paragraph.push(trimmed);
+
+        });
+
+
+        flushParagraph();
+
+
+        // SHARE ARTICLE
+
+        const articleURL = window.location.href;
+
+        const articleTitle =
+            {{ article.title | tojson }};
+
+
+        function shareWhatsApp() {
+
+            const message =
+                articleTitle +
+                "\n\nRead this article on INKORA:\n" +
+                articleURL;
+
+            const whatsappURL =
+                "https://wa.me/?text=" +
+                encodeURIComponent(message);
+
+            window.open(
+                whatsappURL,
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+        }
+
+
+        // COPY ARTICLE LINK
+
+        async function copyArticleLink() {
+
+            const message =
+                document.getElementById("shareMessage");
+
+            try {
+
+                if (
+                    navigator.clipboard &&
+                    window.isSecureContext
+                ) {
+
+                    await navigator.clipboard.writeText(articleURL);
+
+                } else {
+
+                    const temporaryInput =
+                        document.createElement("textarea");
+
+                    temporaryInput.value = articleURL;
+
+                    temporaryInput.style.position = "fixed";
+                    temporaryInput.style.opacity = "0";
+
+                    document.body.appendChild(temporaryInput);
+
+                    temporaryInput.select();
+
+                    const copied =
+                        document.execCommand("copy");
+
+                    temporaryInput.remove();
+
+                    if (!copied) {
+                        throw new Error("Copy failed");
+                    }
+
+                }
+
+                message.textContent =
+                    "Article link copied successfully!";
+
+            }
+
+            catch (error) {
+
+                message.textContent =
+                    "Unable to copy automatically. Please copy the page URL.";
+
+            }
+
+        }
+
+
+        // RELATED ARTICLES
+
+        async function loadRelatedArticles() {
+
+            const grid =
+                document.getElementById("relatedGrid");
+
+            const noRelated =
+                document.getElementById("noRelated");
+
+
+            try {
+
+                const response =
+                    await fetch("/api/articles");
+
+                if (!response.ok) {
+                    throw new Error("Could not load articles");
+                }
+
+                const articles = await response.json();
+
+
+                // CURRENT ARTICLE INFORMATION
+
+                const currentArticleId =
+                    Number({{ article.id | tojson }});
+
+                const currentCategory =
+                    {{ (article.category or '') | tojson }};
+
+
+                // EXCLUDE CURRENT ARTICLE AND MATCH CATEGORY
+
+                const related = articles.filter(article => {
+
+                    return (
+                        Number(article.id) !== currentArticleId &&
+                        (article.category || "").toLowerCase() ===
+                        currentCategory.toLowerCase()
+                    );
+
+                }).slice(0, 3);
+
+
+                grid.innerHTML = "";
+
+
+                if (related.length === 0) {
+
+                    grid.style.display = "none";
+
+                    noRelated.style.display = "block";
+
+                    return;
+
+                }
+
+
+                // CREATE RELATED ARTICLE CARDS
+
+                related.forEach(article => {
+
+                    const card =
+                        document.createElement("article");
+
+                    card.className = "related-card";
+
+
+                    if (article.image) {
+
+                        const img =
+                            document.createElement("img");
+
+                        img.src =
+                            `/static/images/${encodeURIComponent(article.image)}`;
+
+                        img.alt =
+                            article.title || "Related article";
+
+                        img.onerror = function () {
+                            this.style.display = "none";
+                        };
+
+                        card.appendChild(img);
+
+                    }
+
+
+                    const content =
+                        document.createElement("div");
+
+                    content.className = "related-content";
+
+
+                    const category =
+                        document.createElement("span");
+
+                    category.className = "related-category";
+
+                    category.textContent =
+                        article.category || "General";
+
+
+                    const title =
+                        document.createElement("h3");
+
+                    title.textContent =
+                        article.title || "Untitled";
+
+
+                    const link =
+                        document.createElement("a");
+
+                    link.href =
+                        `/article/${article.id}`;
+
+                    link.textContent =
+                        "Read Article →";
+
+
+                    content.appendChild(category);
+
+                    content.appendChild(title);
+
+                    content.appendChild(link);
+
+
+                    card.appendChild(content);
+
+                    grid.appendChild(card);
+
+                });
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Related articles error:",
+                    error
+                );
+
+                grid.style.display = "none";
+
+                noRelated.textContent =
+                    "Related articles could not be loaded.";
+
+                noRelated.style.display = "block";
+
+            }
+
+        }
+
+
+        // INITIALIZE RELATED ARTICLES
+
+        loadRelatedArticles();
+
+    </script>
+
+</body>
+
+</html>

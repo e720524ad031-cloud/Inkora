@@ -1,0 +1,230 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Message Details | INKORA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7f2;
+            color: #26352b;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+        }
+
+        .header {
+            background: #173d2b;
+            color: white;
+            padding: 25px;
+            border-radius: 12px 12px 0 0;
+        }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .header p {
+                margin-top: 8px;
+                color: #d5e3d8;
+            }
+
+        .message-card {
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .detail {
+            margin-bottom: 22px;
+        }
+
+            .detail label {
+                display: block;
+                font-size: 13px;
+                color: #718075;
+                margin-bottom: 7px;
+                font-weight: bold;
+                text-transform: uppercase;
+            }
+
+            .detail p {
+                font-size: 16px;
+                line-height: 1.7;
+                overflow-wrap: anywhere;
+            }
+
+        .message-content {
+            background: #f5f7f2;
+            padding: 20px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.8;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .unread {
+            background: #fff0d5;
+            color: #966000;
+        }
+
+        .read {
+            background: #dff3e5;
+            color: #176b35;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .back-btn {
+            background: #173d2b;
+            color: white;
+        }
+
+            .back-btn:hover {
+                background: #24563d;
+            }
+
+        .reply-btn {
+            background: #d6a84f;
+            color: #173d2b;
+        }
+
+            .reply-btn:hover {
+                background: #c49436;
+            }
+
+        @media (max-width: 600px) {
+            .message-card {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 21px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>INKORA | Message Details</h1>
+            <p>Contact message information</p>
+        </div>
+
+        <div class="message-card">
+
+            <div class="detail">
+                <label>Message ID</label>
+                <p>#{{ message.id }}</p>
+            </div>
+
+            <div class="detail">
+                <label>Sender Name</label>
+                <p>{{ message.name }}</p>
+            </div>
+
+            <div class="detail">
+                <label>Email Address</label>
+                <p>{{ message.email }}</p>
+            </div>
+
+            <div class="detail">
+                <label>Subject</label>
+                <p>{{ message.subject or 'No Subject' }}</p>
+            </div>
+
+            <div class="detail">
+                <label>Received Date</label>
+                <p>{{ message.created_at }}</p>
+            </div>
+
+            <div class="detail">
+                <label>Status</label>
+
+                <span class="status {{ 'read' if message.status == 'read' else 'unread' }}">
+                    {{ message.status }}
+                </span>
+            </div>
+
+            <div class="detail">
+                <label>Complete Message</label>
+
+                <div class="message-content">{{ message.message }}</div>
+            </div>
+
+            {% set reply_subject = 'Re: ' ~ (message.subject or 'Your INKORA enquiry') %}
+
+            <div class="actions">
+
+                <!-- REPLY VIA EMAIL -->
+                <a href="mailto:{{ message.email }}?subject={{ reply_subject|urlencode }}"
+                   class="btn reply-btn">
+                    ✉ Reply via Email
+                </a>
+
+                <!-- BACK TO DASHBOARD -->
+                <a href="{{ url_for('admin') }}#contactMessages"
+                   class="btn back-btn">
+                    ← Back to Dashboard
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

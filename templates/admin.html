@@ -1,0 +1,1041 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | INKORA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f7f2;
+            color: #26352b;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .admin-header {
+            background: #173d2b;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            letter-spacing: 2px;
+        }
+
+            .logo span {
+                color: #d7b46a;
+            }
+
+        .logout-btn {
+            background: #d7b46a;
+            color: #173d2b;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+            .welcome h1 {
+                font-family: 'Playfair Display', serif;
+                font-size: 32px;
+                color: #173d2b;
+            }
+
+            .welcome p {
+                margin-top: 8px;
+                color: #718075;
+            }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border-bottom: 3px solid #d7b46a;
+        }
+
+            .stat-card p {
+                color: #718075;
+                font-size: 14px;
+            }
+
+            .stat-card h2 {
+                font-size: 30px;
+                margin-top: 10px;
+                color: #173d2b;
+            }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+            .section-heading h2 {
+                font-family: 'Playfair Display', serif;
+                color: #173d2b;
+                font-size: 25px;
+            }
+
+        .add-btn {
+            background: #173d2b;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+            .filters input,
+            .filters select {
+                padding: 11px 13px;
+                border: 1px solid #dce3da;
+                border-radius: 6px;
+                outline: none;
+                min-width: 180px;
+                background: white;
+            }
+
+        .article-list,
+        .message-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .article-card,
+        .message-card {
+            border: 1px solid #e5eae3;
+            border-radius: 9px;
+            padding: 20px;
+            background: #fff;
+        }
+
+        .article-top,
+        .message-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .article-card h3,
+        .message-card h3 {
+            color: #173d2b;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .meta {
+            color: #7b887d;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .published,
+        .read {
+            background: #dff3e5;
+            color: #176b35;
+        }
+
+        .draft,
+        .unread {
+            background: #fff0d5;
+            color: #966000;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 9px 14px;
+            border: none;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .view-btn {
+            background: #e7efe9;
+            color: #173d2b;
+        }
+
+        .edit-btn {
+            background: #fff0d5;
+            color: #855b13;
+        }
+
+        .publish-btn {
+            background: #dff3e5;
+            color: #176b35;
+        }
+
+        .delete-btn {
+            background: #fde5e3;
+            color: #a52c25;
+        }
+
+        .read-btn {
+            background: #e7efe9;
+            color: #173d2b;
+        }
+
+        .message-preview {
+            color: #637166;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+            margin-top: 10px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #849087;
+            border: 1px dashed #dce3da;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718075;
+            font-size: 13px;
+        }
+
+        form {
+            display: inline;
+        }
+
+        /* CUSTOM DELETE POPUP */
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 35, 23, 0.70);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+            .modal-overlay.active {
+                display: flex;
+            }
+
+        .confirm-modal {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            border-radius: 15px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            animation: popup 0.2s ease;
+        }
+
+        @keyframes popup {
+            from {
+                opacity: 0;
+                transform: translateY(15px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #fde5e3;
+            color: #a52c25;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .confirm-modal h2 {
+            font-family: 'Playfair Display', serif;
+            color: #173d2b;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .confirm-modal p {
+            color: #718075;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            font-weight: 700;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .cancel-btn {
+            background: #e7efe9;
+            color: #173d2b;
+        }
+
+        .confirm-delete-btn {
+            background: #a52c25;
+            color: white;
+        }
+
+        .cancel-btn:hover {
+            background: #dce8df;
+        }
+
+        .confirm-delete-btn:hover {
+            background: #87221d;
+        }
+
+        @media (max-width: 600px) {
+            .welcome h1 {
+                font-size: 26px;
+            }
+
+            .section {
+                padding: 17px;
+            }
+
+            .filters input,
+            .filters select {
+                width: 100%;
+            }
+
+            .admin-header {
+                padding: 18px 5%;
+            }
+
+            .confirm-modal {
+                padding: 25px 20px;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="admin-header">
+
+        <div class="logo">
+            INKORA<span>.</span>
+        </div>
+
+        <form action="{{ url_for('logout') }}" method="POST">
+
+            <input type="hidden"
+                   name="_csrf"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+
+        </form>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- WELCOME -->
+
+        <div class="welcome">
+
+            <h1>Admin Dashboard</h1>
+
+            <p>Welcome back! Manage your articles and contact messages.</p>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <p>Total Articles</p>
+                <h2>{{ total_articles }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Categories</p>
+                <h2>{{ total_categories }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Published Articles</p>
+                <h2>{{ total_published }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Draft Articles</p>
+                <h2>{{ total_drafts }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Messages</p>
+                <h2>{{ total_messages }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Unread Messages</p>
+                <h2>{{ unread_messages }}</h2>
+            </div>
+
+        </div>
+
+
+        <!-- ARTICLE MANAGEMENT -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <h2>Article Management</h2>
+
+                <a href="{{ url_for('admin_add_article') }}"
+                   class="add-btn">
+                    + Add New Article
+                </a>
+
+            </div>
+
+
+            <div class="filters">
+
+                <input type="text"
+                       id="articleSearch"
+                       placeholder="Search articles...">
+
+                <select id="articleStatus">
+
+                    <option value="all">All Articles</option>
+                    <option value="published">Published</option>
+                    <option value="draft">Drafts</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="article-list">
+
+                {% for article in articles %}
+
+                <div class="article-card article-item"
+                     data-title="{{ article.title|lower }}"
+                     data-category="{{ article.category|lower }}"
+                     data-status="{{ article.status|lower }}">
+
+                    <div class="article-top">
+
+                        <div>
+
+                            <h3>{{ article.title }}</h3>
+
+                            <p class="meta">
+                                Category: {{ article.category }}
+                                | Article ID: {{ article.id }}
+                            </p>
+
+                        </div>
+
+                        <span class="status {{ article.status }}">
+                            {{ article.status }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="actions">
+
+                        <a href="{{ url_for('article_detail', article_id=article.id) }}"
+                           class="btn view-btn">
+                            View
+                        </a>
+
+                        <a href="{{ url_for('edit_article', article_id=article.id) }}"
+                           class="btn edit-btn">
+                            Edit
+                        </a>
+
+
+                        <form action="{{ url_for('toggle_status', article_id=article.id) }}"
+                              method="POST">
+
+                            <input type="hidden"
+                                   name="_csrf"
+                                   value="{{ csrf_token() }}">
+
+                            <button type="submit" class="btn publish-btn">
+
+                                {% if article.status == 'published' %}
+                                Unpublish
+                                {% else %}
+                                Publish
+                                {% endif %}
+
+                            </button>
+
+                        </form>
+
+
+                        <!-- ARTICLE DELETE FORM: NO ON-SUBMIT CONFIRM -->
+
+                        <form action="{{ url_for('delete_article', article_id=article.id) }}"
+                              method="POST"
+                              class="delete-form"
+                              data-delete-type="article">
+
+                            <input type="hidden"
+                                   name="_csrf"
+                                   value="{{ csrf_token() }}">
+
+                            <button type="submit" class="btn delete-btn">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <div class="empty">
+                    No articles available.
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT MESSAGES -->
+
+        <section class="section" id="contactMessages">
+
+            <div class="section-heading">
+
+                <h2>Contact Messages</h2>
+
+            </div>
+
+
+            <div class="filters">
+
+                <input type="text"
+                       id="messageSearch"
+                       placeholder="Search messages...">
+
+                <select id="messageStatus">
+
+                    <option value="all">All Messages</option>
+                    <option value="unread">Unread</option>
+                    <option value="read">Read</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="message-list">
+
+                {% for msg in contact_messages %}
+
+                <div class="message-card message-item"
+                     data-search="{{ (msg.name ~ ' ' ~ msg.email ~ ' ' ~ msg.subject ~ ' ' ~ msg.message)|lower }}"
+                     data-status="{{ msg.status|lower }}">
+
+                    <div class="message-top">
+
+                        <div>
+
+                            <h3>{{ msg.subject }}</h3>
+
+                            <p class="meta">
+                                From: {{ msg.name }}
+                                | {{ msg.email }}
+                            </p>
+
+                            <p class="meta">
+                                Message ID: #{{ msg.id }}
+                                | Received: {{ msg.created_at }}
+                            </p>
+
+                        </div>
+
+                        <span class="status {{ msg.status }}">
+                            {{ msg.status }}
+                        </span>
+
+                    </div>
+
+
+                    <p class="message-preview">
+                        {{ msg.message|truncate(180) }}
+                    </p>
+
+
+                    <div class="actions">
+
+                        <a href="{{ url_for('view_contact_message', message_id=msg.id) }}"
+                           class="btn view-btn">
+                            View Details
+                        </a>
+
+
+                        {% if msg.status == 'unread' %}
+
+                        <form action="{{ url_for('mark_contact_read', message_id=msg.id) }}"
+                              method="POST">
+
+                            <input type="hidden"
+                                   name="_csrf"
+                                   value="{{ csrf_token() }}">
+
+                            <button type="submit" class="btn read-btn">
+                                Mark as Read
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+
+                        <!-- CONTACT MESSAGE DELETE FORM: NO ON-SUBMIT CONFIRM -->
+
+                        <form action="{{ url_for('delete_contact_message', message_id=msg.id) }}"
+                              method="POST"
+                              class="delete-form"
+                              data-delete-type="message">
+
+                            <input type="hidden"
+                                   name="_csrf"
+                                   value="{{ csrf_token() }}">
+
+                            <button type="submit" class="btn delete-btn">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <div class="empty">
+                    No contact messages received yet.
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- CUSTOM DELETE CONFIRMATION POPUP -->
+
+    <div class="modal-overlay"
+         id="deleteModal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modalTitle"
+         aria-describedby="modalDescription">
+
+        <div class="confirm-modal">
+
+            <div class="modal-icon">
+                !
+            </div>
+
+            <h2 id="modalTitle">Confirm Delete</h2>
+
+            <p id="modalDescription">
+                Are you sure you want to delete this item?
+                This action cannot be undone.
+            </p>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="modal-btn cancel-btn"
+                        id="cancelDelete">
+                    Cancel
+                </button>
+
+                <button type="button"
+                        class="modal-btn confirm-delete-btn"
+                        id="confirmDelete">
+                    Yes, Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        © 2026 INKORA | The Inkora Journal. All Rights Reserved.
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // ARTICLE SEARCH
+
+        const articleSearch =
+            document.getElementById("articleSearch");
+
+        const articleStatus =
+            document.getElementById("articleStatus");
+
+        function filterArticles() {
+
+            const search =
+                articleSearch.value.toLowerCase();
+
+            const status =
+                articleStatus.value;
+
+            document.querySelectorAll(".article-item").forEach(item => {
+
+                const title =
+                    item.dataset.title || "";
+
+                const category =
+                    item.dataset.category || "";
+
+                const itemStatus =
+                    item.dataset.status || "";
+
+                const matchesSearch =
+                    title.includes(search) ||
+                    category.includes(search);
+
+                const matchesStatus =
+                    status === "all" ||
+                    itemStatus === status;
+
+                item.style.display =
+                    matchesSearch && matchesStatus
+                        ? "block"
+                        : "none";
+
+            });
+
+        }
+
+        articleSearch.addEventListener(
+            "input",
+            filterArticles
+        );
+
+        articleStatus.addEventListener(
+            "change",
+            filterArticles
+        );
+
+
+        // CONTACT MESSAGE SEARCH
+
+        const messageSearch =
+            document.getElementById("messageSearch");
+
+        const messageStatus =
+            document.getElementById("messageStatus");
+
+        function filterMessages() {
+
+            const search =
+                messageSearch.value.toLowerCase();
+
+            const status =
+                messageStatus.value;
+
+            document.querySelectorAll(".message-item").forEach(item => {
+
+                const text =
+                    item.dataset.search || "";
+
+                const itemStatus =
+                    item.dataset.status || "";
+
+                const matchesSearch =
+                    text.includes(search);
+
+                const matchesStatus =
+                    status === "all" ||
+                    itemStatus === status;
+
+                item.style.display =
+                    matchesSearch && matchesStatus
+                        ? "block"
+                        : "none";
+
+            });
+
+        }
+
+        messageSearch.addEventListener(
+            "input",
+            filterMessages
+        );
+
+        messageStatus.addEventListener(
+            "change",
+            filterMessages
+        );
+
+
+        // CUSTOM DELETE CONFIRMATION
+
+        const deleteModal =
+            document.getElementById("deleteModal");
+
+        const modalTitle =
+            document.getElementById("modalTitle");
+
+        const modalDescription =
+            document.getElementById("modalDescription");
+
+        const cancelDelete =
+            document.getElementById("cancelDelete");
+
+        const confirmDelete =
+            document.getElementById("confirmDelete");
+
+        let pendingDeleteForm = null;
+
+
+        // Intercept all delete form submissions
+
+        document.querySelectorAll(".delete-form").forEach(form => {
+
+            form.addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                pendingDeleteForm = this;
+
+                const deleteType =
+                    this.dataset.deleteType;
+
+                if (deleteType === "article") {
+
+                    modalTitle.textContent =
+                        "Delete Article?";
+
+                    modalDescription.textContent =
+                        "Are you sure you want to delete this article permanently? This action cannot be undone.";
+
+                } else {
+
+                    modalTitle.textContent =
+                        "Delete Message?";
+
+                    modalDescription.textContent =
+                        "Are you sure you want to delete this contact message permanently? This action cannot be undone.";
+
+                }
+
+                deleteModal.classList.add("active");
+
+                cancelDelete.focus();
+
+            });
+
+        });
+
+
+        // Close popup
+
+        function closeDeleteModal() {
+
+            deleteModal.classList.remove("active");
+
+            pendingDeleteForm = null;
+
+        }
+
+
+        // Cancel deletion
+
+        cancelDelete.addEventListener(
+            "click",
+            closeDeleteModal
+        );
+
+
+        // Confirm deletion
+
+        confirmDelete.addEventListener("click", function () {
+
+            if (pendingDeleteForm) {
+
+                const formToSubmit =
+                    pendingDeleteForm;
+
+                pendingDeleteForm = null;
+
+                deleteModal.classList.remove("active");
+
+                HTMLFormElement.prototype.submit.call(formToSubmit);
+
+            }
+
+        });
+
+
+        // Close popup by clicking outside
+
+        deleteModal.addEventListener("click", function (event) {
+
+            if (event.target === deleteModal) {
+
+                closeDeleteModal();
+
+            }
+
+        });
+
+
+        // Close popup using Escape key
+
+        document.addEventListener("keydown", function (event) {
+
+            if (
+                event.key === "Escape" &&
+                deleteModal.classList.contains("active")
+            ) {
+
+                closeDeleteModal();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

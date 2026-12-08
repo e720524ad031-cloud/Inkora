@@ -1,0 +1,817 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>INKORA | The Inkora Journal</title>
+
+    <meta name="description"
+          content="Discover practical business ideas, startup inspiration and zero-investment opportunities with Inkora.">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* PREMIUM FOOTER */
+
+        .footer {
+            background: #173d2e;
+            color: #ffffff;
+            padding: 60px 7% 20px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand h2 {
+            font-size: 34px;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+            .footer-brand h2 span {
+                color: #d9ad62;
+            }
+
+        .footer-brand p {
+            color: #d7e1db;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .footer-tagline {
+            color: #d9ad62 !important;
+            font-weight: 600;
+        }
+
+        .footer-brand h4 {
+            color: #e6c58c;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        .footer-links h3 {
+            color: #e6c58c;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #e2e9e4;
+            text-decoration: none;
+            margin-bottom: 13px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+            .footer-links a:hover {
+                color: #e6c58c;
+                padding-left: 5px;
+            }
+
+        .footer-links p {
+            color: #d7e1db;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 45px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+        }
+
+            .footer-bottom p {
+                color: #cbd8cf;
+                font-size: 13px;
+                line-height: 1.8;
+            }
+
+        /* FEATURED ARTICLE IMPROVEMENTS */
+
+        .featured-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            margin-top: 25px;
+        }
+
+            .featured-card img {
+                width: 100%;
+                height: 320px;
+                object-fit: cover;
+            }
+
+        .featured-content {
+            padding: 30px;
+        }
+
+            .featured-content span {
+                color: #b68a45;
+                font-size: 13px;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+
+            .featured-content h3 {
+                font-size: 27px;
+                color: #173d2e;
+                margin: 15px 0;
+            }
+
+            .featured-content p {
+                line-height: 1.8;
+                color: #555;
+                margin-bottom: 20px;
+            }
+
+            .featured-content a {
+                display: inline-block;
+                background: #173d2e;
+                color: #fff;
+                padding: 12px 22px;
+                text-decoration: none;
+                border-radius: 5px;
+                transition: 0.3s;
+            }
+
+                .featured-content a:hover {
+                    background: #d9ad62;
+                    color: #173d2e;
+                }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #666;
+        }
+
+        @media (max-width: 900px) {
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .featured-card {
+                grid-template-columns: 1fr;
+            }
+
+                .featured-card img {
+                    height: 230px;
+                }
+
+            .featured-content {
+                padding: 22px;
+            }
+
+                .featured-content h3 {
+                    font-size: 22px;
+                }
+        }
+
+        @media (max-width: 550px) {
+            .footer {
+                padding: 40px 22px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .footer-brand h2 {
+                font-size: 29px;
+            }
+
+            .footer-bottom {
+                margin-top: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <p>Ideas to Income | Start Small, Dream Big</p>
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <div class="logo">
+            <h1>INKORA<span>.</span></h1>
+            <p>The Inkora Journal</p>
+        </div>
+
+        <nav class="navbar">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="#categories">Categories</a>
+            <a href="#articles">Articles</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </nav>
+
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">WELCOME TO INKORA</span>
+
+            <h1>
+                Turn Your Ideas Into
+                <span>Income.</span>
+            </h1>
+
+            <p>
+                Discover smart business ideas, startup inspiration
+                and practical ways to build your future.
+            </p>
+
+            <a href="#articles" class="hero-btn">
+                Explore Articles →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+
+        <div class="section-heading">
+            <span>ABOUT US</span>
+            <h2>Welcome to Inkora Journal</h2>
+        </div>
+
+        <p>
+            Inkora is a platform designed to inspire students,
+            housewives and aspiring entrepreneurs.
+
+            Our mission is to share practical business ideas,
+            startup guidance and opportunities that help people
+            turn their dreams into reality.
+        </p>
+
+        <p>
+            <a href="{{ url_for('about') }}">
+                Discover More About INKORA →
+            </a>
+        </p>
+
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories-section" id="categories">
+
+        <div class="section-heading">
+            <span>EXPLORE</span>
+            <h2>Explore Categories</h2>
+            <p>Find ideas that match your interests.</p>
+        </div>
+
+        <div class="category-list">
+
+            <button class="category-btn active" data-category="all">
+                All
+            </button>
+
+            <button class="category-btn" data-category="Online Business">
+                Online Business
+            </button>
+
+            <button class="category-btn" data-category="Offline Business">
+                Offline Business
+            </button>
+
+            <button class="category-btn" data-category="Student Startups">
+                Student Startups
+            </button>
+
+            <button class="category-btn" data-category="Women Entrepreneurs">
+                Women Entrepreneurs
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURED ARTICLE -->
+    <section class="featured-section">
+
+        <div class="section-heading">
+            <span>OUR PICK</span>
+            <h2>Featured Article</h2>
+            <p>Discover our latest published article.</p>
+        </div>
+
+        <div id="featuredArticle" class="featured-container">
+
+            <p class="empty-message">Loading featured article...</p>
+
+        </div>
+
+    </section>
+
+    <!-- ARTICLES SECTION -->
+    <section class="articles-section" id="articles">
+
+        <div class="section-heading">
+            <span>READ AND GROW</span>
+            <h2>Latest Articles</h2>
+            <p>Explore business ideas and startup knowledge.</p>
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+        <div class="article-toolbar">
+
+            <div class="filter-status" id="filterStatus">
+                All Articles
+            </div>
+
+            <div class="article-controls">
+
+                <input type="search"
+                       id="articleSearch"
+                       placeholder="Search articles..."
+                       aria-label="Search articles">
+
+                <button type="button" id="allArticles">
+                    View All Articles
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- ARTICLE GRID -->
+        <div class="article-grid" id="articleContainer">
+
+            <p class="empty-message">Loading articles...</p>
+
+        </div>
+
+        <p id="noArticles" class="empty-message" style="display:none;">
+            No articles found. Try another search.
+        </p>
+
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+
+        <h2>Every Big Journey Starts With One Idea.</h2>
+
+        <p>
+            Explore, learn and take your first step towards success.
+        </p>
+
+        <a href="#articles" class="hero-btn">
+            Start Exploring →
+        </a>
+
+    </section>
+
+    <!-- PREMIUM FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <h2>INKORA<span>.</span></h2>
+
+                <p class="footer-tagline">
+                    The Inkora Journal
+                </p>
+
+                <p>
+                    Discover practical business ideas,
+                    startup inspiration and opportunities
+                    to turn your dreams into income.
+                </p>
+
+                <h4>
+                    Ideas to Income | Start Small, Dream Big
+                </h4>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('about') }}">About Us</a>
+                <a href="#categories">Categories</a>
+                <a href="#articles">Latest Articles</a>
+                <a href="{{ url_for('contact') }}">Contact Us</a>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Explore Categories</h3>
+
+                <a href="#categories">Online Business</a>
+                <a href="#categories">Offline Business</a>
+                <a href="#categories">Student Startups</a>
+                <a href="#categories">Women Entrepreneurs</a>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Get In Touch</h3>
+
+                <p>Have an idea or suggestion?</p>
+
+                <a href="{{ url_for('contact') }}">
+                    Send Us a Message →
+                </a>
+
+                <p>Let's grow together!</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 INKORA. All Rights Reserved.
+            </p>
+
+            <p>
+                Designed with passion for dreamers and entrepreneurs.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const articleContainer =
+            document.getElementById("articleContainer");
+
+        const featuredContainer =
+            document.getElementById("featuredArticle");
+
+        const searchInput =
+            document.getElementById("articleSearch");
+
+        const filterStatus =
+            document.getElementById("filterStatus");
+
+        const noArticles =
+            document.getElementById("noArticles");
+
+        const categoryButtons =
+            document.querySelectorAll(".category-btn");
+
+        let allArticles = [];
+
+        let selectedCategory = "all";
+
+
+        // IMAGE URL HELPER
+        function getImageUrl(filename) {
+
+            if (!filename) {
+                return "";
+            }
+
+            return `/static/images/${encodeURIComponent(filename)}`;
+
+        }
+
+
+        // SORT NEWEST ARTICLES FIRST
+        function getSortedArticles() {
+
+            return [...allArticles].sort((a, b) => {
+                return Number(b.id) - Number(a.id);
+            });
+
+        }
+
+
+        // FETCH ARTICLES FROM FLASK API
+        async function loadArticles() {
+
+            try {
+
+                const response = await fetch("/api/articles");
+
+                if (!response.ok) {
+                    throw new Error("Failed to load articles");
+                }
+
+                const data = await response.json();
+
+                if (!Array.isArray(data)) {
+                    throw new Error("Invalid article data");
+                }
+
+                allArticles = data;
+
+                displayFeaturedArticle();
+
+                displayArticles();
+
+            } catch (error) {
+
+                console.error("Article loading error:", error);
+
+                articleContainer.innerHTML =
+                    '<p class="empty-message">Unable to load articles. Please try again.</p>';
+
+                featuredContainer.innerHTML =
+                    '<p class="empty-message">Unable to load featured article.</p>';
+
+            }
+
+        }
+
+
+        // FEATURED ARTICLE
+        function displayFeaturedArticle() {
+
+            const sortedArticles = getSortedArticles();
+
+            if (sortedArticles.length === 0) {
+
+                featuredContainer.innerHTML =
+                    '<p class="empty-message">No featured articles available.</p>';
+
+                return;
+
+            }
+
+            const article = sortedArticles[0];
+
+            featuredContainer.innerHTML = "";
+
+            const card = document.createElement("div");
+
+            card.className = "featured-card";
+
+            // FEATURED IMAGE
+            if (article.image) {
+
+                const img = document.createElement("img");
+
+                img.src = getImageUrl(article.image);
+
+                img.alt = article.title || "Featured article";
+
+                img.onerror = function () {
+                    this.style.display = "none";
+                };
+
+                card.appendChild(img);
+
+            }
+
+            // FEATURED CONTENT
+            const content = document.createElement("div");
+
+            content.className = "featured-content";
+
+            const category = document.createElement("span");
+
+            category.textContent =
+                article.category || "General";
+
+            const title = document.createElement("h3");
+
+            title.textContent =
+                article.title || "Untitled";
+
+            const description = document.createElement("p");
+
+            const plainText = (article.content || "")
+                .replace(/[#*_`>\-\n]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+
+            description.textContent =
+                plainText.length > 180
+                    ? plainText.substring(0, 180) + "..."
+                    : plainText;
+
+            const link = document.createElement("a");
+
+            link.href = `/article/${encodeURIComponent(article.id)}`;
+
+            link.textContent = "Read Full Article →";
+
+            content.appendChild(category);
+            content.appendChild(title);
+            content.appendChild(description);
+            content.appendChild(link);
+
+            card.appendChild(content);
+
+            featuredContainer.appendChild(card);
+
+        }
+
+
+        // DISPLAY LATEST ARTICLES
+        function displayArticles() {
+
+            const searchText =
+                searchInput.value.trim().toLowerCase();
+
+            const filteredArticles = getSortedArticles().filter(article => {
+
+                const categoryMatch =
+                    selectedCategory === "all" ||
+                    (article.category || "").toLowerCase() ===
+                    selectedCategory.toLowerCase();
+
+                const title =
+                    (article.title || "").toLowerCase();
+
+                const category =
+                    (article.category || "").toLowerCase();
+
+                const content =
+                    (article.content || "").toLowerCase();
+
+                const searchMatch =
+                    title.includes(searchText) ||
+                    category.includes(searchText) ||
+                    content.includes(searchText);
+
+                return categoryMatch && searchMatch;
+
+            });
+
+            articleContainer.innerHTML = "";
+
+            filterStatus.textContent =
+                `${filteredArticles.length} Articles Found`;
+
+            noArticles.style.display =
+                filteredArticles.length === 0 ? "block" : "none";
+
+            // ARTICLE CARDS
+            filteredArticles.forEach(article => {
+
+                const card = document.createElement("div");
+
+                card.className = "article-card";
+
+                // ARTICLE IMAGE
+                if (article.image) {
+
+                    const img = document.createElement("img");
+
+                    img.src = getImageUrl(article.image);
+
+                    img.alt = article.title || "Article image";
+
+                    img.onerror = function () {
+                        this.style.display = "none";
+                    };
+
+                    card.appendChild(img);
+
+                }
+
+                // ARTICLE CONTENT
+                const content = document.createElement("div");
+
+                content.className = "article-content";
+
+                const category = document.createElement("span");
+
+                category.className = "article-category";
+
+                category.textContent =
+                    article.category || "General";
+
+                const title = document.createElement("h3");
+
+                title.textContent =
+                    article.title || "Untitled";
+
+                const description = document.createElement("p");
+
+                const plainText = (article.content || "")
+                    .replace(/[#*_`>\-\n]/g, " ")
+                    .replace(/\s+/g, " ")
+                    .trim();
+
+                description.textContent =
+                    plainText.length > 120
+                        ? plainText.substring(0, 120) + "..."
+                        : plainText;
+
+                const link = document.createElement("a");
+
+                link.href =
+                    `/article/${encodeURIComponent(article.id)}`;
+
+                link.textContent = "Read More →";
+
+                content.appendChild(category);
+                content.appendChild(title);
+                content.appendChild(description);
+                content.appendChild(link);
+
+                card.appendChild(content);
+
+                articleContainer.appendChild(card);
+
+            });
+
+        }
+
+
+        // CATEGORY FILTER
+        categoryButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                categoryButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                this.classList.add("active");
+
+                selectedCategory = this.dataset.category;
+
+                displayArticles();
+
+            });
+
+        });
+
+
+        // SEARCH ARTICLES
+        searchInput.addEventListener("input", function () {
+
+            displayArticles();
+
+        });
+
+
+        // VIEW ALL ARTICLES
+        document
+            .getElementById("allArticles")
+            .addEventListener("click", function () {
+
+                selectedCategory = "all";
+
+                searchInput.value = "";
+
+                categoryButtons.forEach(button => {
+
+                    button.classList.remove("active");
+
+                    if (button.dataset.category === "all") {
+                        button.classList.add("active");
+                    }
+
+                });
+
+                displayArticles();
+
+            });
+
+
+        // INITIALIZE
+        loadArticles();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Admin Login | INKORA</title>
+    <style>
+        body {
+            margin: 0;
+            background: #f8f5ed;
+            color: #173f35;
+            font-family: Arial, sans-serif;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+        }
+
+        .panel {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            width: min(360px, 85%);
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+        }
+
+        input, button {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-top: 8px;
+            font: inherit;
+        }
+
+        button {
+            background: #173f35;
+            color: white;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: #b42318;
+        }
+    </style>
+</head>
+<body>
+    <main class="panel">
+        <h1>INKORA.</h1>
+        <h2>Admin Login</h2>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            <input type="hidden" name="_csrf"
+                   value="{{ csrf_token() }}">
+
+            <label for="username">Username</label>
+            <input id="username" name="username"
+                   autocomplete="username" required>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password"
+                   autocomplete="current-password" required>
+
+            <button type="submit">Login</button>
+        </form>
+    </main>
+</body>
+</html>

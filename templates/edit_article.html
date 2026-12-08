@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Article | INKORA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="admin-header">
+
+        <div>
+            <h1>INKORA</h1>
+            <p>Edit Article</p>
+        </div>
+
+        <a href="{{ url_for('admin') }}" class="back-link">
+            Back to Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-container">
+
+        <section class="welcome-section">
+            <h2>Edit Your Article</h2>
+            <p>Update your article details and publication status.</p>
+        </section>
+
+
+        <!-- EDIT FORM -->
+        <section class="article-card">
+
+            <form method="POST"
+                  action="{{ url_for('edit_article', article_id=article.id) }}"
+                  enctype="multipart/form-data">
+
+                <!-- CSRF TOKEN -->
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ session.get('_csrf', '') }}">
+
+
+                <!-- TITLE -->
+                <label for="title">Article Title</label>
+
+                <input type="text"
+                       id="title"
+                       name="title"
+                       value="{{ article.title }}"
+                       placeholder="Enter article title"
+                       required>
+
+
+                <!-- CATEGORY -->
+                <label for="category">Category</label>
+
+                <select id="category" name="category" required>
+
+                    <option value="Online Business"
+                            {% if article.category=='Online Business' %}selected{% endif %}>
+                        Online Business
+                    </option>
+
+                    <option value="Home Business"
+                            {% if article.category=='Home Business' %}selected{% endif %}>
+                        Home Business
+                    </option>
+
+                    <option value="Startup Ideas"
+                            {% if article.category=='Startup Ideas' %}selected{% endif %}>
+                        Startup Ideas
+                    </option>
+
+                    <option value="Business Tips"
+                            {% if article.category=='Business Tips' %}selected{% endif %}>
+                        Business Tips
+                    </option>
+
+                </select>
+
+
+                <!-- CONTENT -->
+                <label for="content">Article Content</label>
+
+                <textarea id="content"
+                          name="content"
+                          rows="14"
+                          placeholder="Write your article here..."
+                          required>{{ article.content }}</textarea>
+
+
+                <!-- CURRENT IMAGE -->
+                <label>Current Article Image</label>
+
+                {% if article.image %}
+
+                <div style="margin: 10px 0;">
+
+                    <img src="{{ url_for('static', filename='images/' + article.image) }}"
+                         alt="Current article image"
+                         style="max-width: 220px; height: auto; border-radius: 8px;">
+
+                    <p>{{ article.image }}</p>
+
+                </div>
+
+                {% else %}
+
+                <p>No image uploaded.</p>
+
+                {% endif %}
+
+
+                <!-- NEW IMAGE -->
+                <label for="image_file">
+                    Upload New Image (Optional)
+                </label>
+
+                <input type="file"
+                       id="image_file"
+                       name="image_file"
+                       accept=".jpg,.jpeg,.png,.webp">
+
+                <small>Leave empty to keep the current image.</small>
+
+
+                <!-- STATUS -->
+                <label for="status">Article Status</label>
+
+                <select id="status" name="status" required>
+
+                    <option value="draft"
+                            {% if article.status=='draft' %}selected{% endif %}>
+                        Draft
+                    </option>
+
+                    <option value="published"
+                            {% if article.status=='published' %}selected{% endif %}>
+                        Published
+                    </option>
+
+                </select>
+
+
+                <!-- BUTTONS -->
+                <div class="form-actions">
+
+                    <button type="submit" class="submit-btn">
+                        Update Article
+                    </button>
+
+                    <a href="{{ url_for('admin') }}" class="back-link">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
